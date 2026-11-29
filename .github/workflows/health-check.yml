@@ -1,0 +1,85 @@
+name: 健檢（回歸把關）
+
+# 目的：push／PR 時自動跑兩層健檢，任一紅燈即擋。
+#   ① tools/health-check.js         —— C1–C8 原始碼契約（秒級、零相依）
+#   ② tools/health-check-browser.js —— B1–B21 瀏覽器實測（CDP 驅動）
+#
+# deploy.yml 也以 workflow_call 呼叫「這一支」再部署，所以 main 上線前一定先過同一組檢查；
+# 這裡的 push trigger 因此排除 main（同一個 commit 不必跑兩次）。
+#
+# 零相依原則不變：Playwright 只在 workflow 裡用 npx 臨時安裝，不寫進專案、不新增 package.json。
+
+on:
+  pull_request:
+  push:
+    branches-ignore: ["main"]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: health-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    name: 原始碼契約 C1–C8
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: node tools/health-check.js
+        run: node tools/health-check.js
+
+  browser:
+    name: 瀏覽器實測 B1–B21
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          # 工具用全域 WebSocket 連 CDP，需要 Node 22 以上（低於 22 會 SKIP 並回 0）
+          node-version: "24"
+      - name: 安裝 Chromium（Playwright 的獨立建置，只供健檢）
+        run: npx --yes playwright@1.65.1 install --with-deps chromium
+      - name: node tools/health-check-browser.js
+        # 工具在「找不到瀏覽器」時會 SKIP 並退出 0（本機友善）——在 CI 那等於靜默通過，
+        # 所以這裡自己組候選清單，清單空的直接紅，不讓 SKIP 冒充通過。
+        # 候選依序嘗試：Playwright 的 Chromium → runner 內建 Chrome／Chromium。
+        # 真正的回歸每個瀏覽器都會紅，這裡的 fallback 只吸收「runner 上某個建置跑不起來」。
+        run: |
+          shopt -s nullglob
+          CANDS=(
+            "$HOME"/.cache/ms-playwright/chromium*/chrome-linux*/chrome
+            /usr/bin/google-chrome
+            /usr/bin/chromium
+            /usr/bin/chromium-browser
+          )
+          BROWSERS=()
+          for b in "${CANDS[@]}"; do
+            if [ -x "$b" ]; then BROWSERS+=("$b"); fi
+          done
+          if [ ${#BROWSERS[@]} -eq 0 ]; then
+            echo "::error::找不到任何 Chromium 系瀏覽器；健檢會變成 SKIP 靜默通過，因此視為失敗"
+            exit 1
+          fi
+          echo "候選瀏覽器：${BROWSERS[*]}"
+          for b in "${BROWSERS[@]}"; do
+            echo "=== $b ==="
+            if node tools/health-check-browser.js --browser "$b"; then
+              echo "::notice::瀏覽器實測通過（$b）"
+              exit 0
+            fi
+            echo "::warning::$b 未通過；換下一個候選再判"
+          done
+          echo "::error::所有候選瀏覽器都未通過瀏覽器實測"
+          exit 1

@@ -44,11 +44,11 @@ description: 維護 antigravity-showcase-site（純靜態展示站、GitHub Page
 | 項目 | 值 |
 | :--- | :--- |
 | 圖譜位置 | `graphify-out/`（`.gitignore` 已排除，**勿 commit** —— 會被 Pages 部署出去） |
-| 規模 | **317** nodes / **542** edges / **18** communities（14 shown、4 thin 省略） |
-| 建圖標記 | `Built from commit` `dc506754`（2026-11-16 改 `tools/health-check-browser.js` 的 B7–B11 量法後重跑 `update`；交付 commit `b1adfec5` 的 tools 變更已含在圖內——重跑只報無拓撲變更，stamp 因此停在它的父 commit。前版 317／542／18、`2b5053ac`） |
-| 語料 | 19 files · ~58,843 words；25 檔未分類（`.vtt` 14、`.css` 6 等） |
-| 產物大小 | `GRAPH_REPORT.md` **7.5 KB**（可整讀）、`graph.json` **309.3 KB**（禁整讀）、`graph.html` **267 KB** |
-| 節點來源（TOP） | `assets/js/app.js` 51、`assets/js/nebula-canvas.js` 40、`tools/health-check-browser.js` 35、`tools/health-check.js` 33、`preview.js` 28、`README.md` 14、`assets/js/theme.js` 13、**本技能 `SKILL.md` 13**、`tools/build-subtitles.js` 11、`tools/dead-css.js` 11 |
+| 規模 | **292** nodes / **513** edges / **16** communities（12 shown、4 thin 省略） |
+| 建圖標記 | `Built from commit` `78a882c8`（2026-11-29 重跑 `graphify update .`；前版 `dc506754` 的 317／542／18 含已刪的 `docs/ACCEPTANCE.md`，所以節點數下降是正常的，不是抽樣壞掉） |
+| 語料 | 18 files · ~58,106 words；25 檔未分類（`.vtt` 14、`.css` 6 等） |
+| 產物大小 | `GRAPH_REPORT.md` **6.7 KB**（可整讀）、`graph.json` **285.6 KB**（禁整讀）、`graph.html` **245.9 KB** |
+| 節點來源（TOP） | `assets/js/app.js` 51、`assets/js/nebula-canvas.js` 40、`tools/health-check-browser.js` 35、`tools/health-check.js` 33、`preview.js` 28、`README.md` 14、`assets/js/theme.js` 13、**本技能 `SKILL.md` 13**、`tools/build-subtitles.js` 11、`tools/dead-css.js` 11（2026-11-16 取樣，2026-11-29 未重算） |
 | 不產生節點 | `index.html`（實測 **0**）、`assets/css/*`（6 檔）、`plugins-data.js`／`subtitles-data.js`（`.graphifyignore` 排除）、`.vtt`（14 檔） |
 | ⚠️ `*.md` 特性 | **只取標題節點**：改**標題**才動圖，改內文不會。**本技能自己的標題也在圖裡**（13 節點）⇒ 增刪章節後要跑 `update` |
 
@@ -111,6 +111,7 @@ node tools/health-check-browser.js --only B7,B8   # 判斷 B7–B11 抖動時用
 - **粒子引擎特有規則**：所有「每幀位移／相位」必須乘 `dt`；迴圈的啟動／停止一律走 `startLoop()`／`stopLoop()`。⛔ 禁止直接呼叫 `animate()` 開鏈 —— 漏任一項會讓高刷新率螢幕變快或速度翻倍，**只有 B 層測得出來**。
 - **B7–B11 的量法（2026-11-16 起）**：控制變因量測——挑一顆位置已知的粒子，游標貼在它右側固定距離（B8 30px、B9 200px），同一顆粒子量「游標在旁／在角落」的差。B7 用左右掃掠差。門檻與負對照見 `tools/health-check-browser.js` 檔頭「量測設計」。
 - **已知穩定度**：同一份未改動的程式碼連跑 10 次，24 項的通過／失敗集合完全一致（2026-11-16 實測 10/10）。B7–B11 紅燈就是真的行為變了，不要再用「重跑一次」翻盤。工具本身的鑑別力：`--calibrate push0|drift|radius|dark|cap|speed`。
+- **CI 也跑同一組（2026-11-29 起）**：`.github/workflows/health-check.yml` 在 PR／非 `main` 的 push 自動跑 C1–C8 與 B1–B21；`deploy.yml` 以 `workflow_call` 呼叫它並用 `needs: health-check` 擋住部署，紅燈就不會上線。CI 的瀏覽器層依序試 Playwright 的 Chromium → runner 內建 Chrome／Chromium，並先確認執行檔存在（工具找不到瀏覽器是 SKIP＋退出 0，在 CI 等於假通過）。本機紅燈不要靠重跑翻盤，CI 同理。
 - 驗收完成後別忘了 §5 的圖譜更新。
 
 ---
