@@ -15,7 +15,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 上線前先過同一組健檢（health-check.yml：C1–C8 ＋ B1–B21）；這一關紅了，
+  # 下面的 deploy 因為 needs 而不會執行 —— 失敗的內容不會被推上線。
+  health-check:
+    uses: ./.github/workflows/health-check.yml
+    permissions:
+      contents: read
+
   deploy:
+    needs: health-check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

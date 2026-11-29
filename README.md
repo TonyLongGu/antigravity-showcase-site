@@ -117,6 +117,17 @@ rAF 效能、console 例外。
 退出碼：`0` = 無 FAIL、`1` = 有 FAIL。涵蓋邊界（真實手感、DPR≠1、Safari／Firefox、觸控）寫在腳本檔頭；
 高刷新率螢幕自 4.20 起已由 `nebula-canvas.js` 做 dt 正規化（速度與刷新率無關，高刷只換來更細的步進），本工具仍只量 60Hz 邏輯。
 
+### 🤖 CI：GitHub Actions 回歸（push／PR 自動跑）
+
+`.github/workflows/health-check.yml` 把上面兩層健檢搬進 CI：
+
+- **何時跑**：PR、非 `main` 分支的 push、手動 `workflow_dispatch`；`main` 則由 `deploy.yml` 以 `workflow_call` 呼叫同一支（同一個 commit 不必跑兩次）。
+- **怎麼擋上線**：`deploy.yml` 的 `deploy` job 加了 `needs: health-check`，健檢紅燈就不會執行部署——失敗的內容推不上線。
+- **契約層**（C1–C8）：`ubuntu-latest` + Node 24，秒級。
+- **瀏覽器層**（B1–B21）：workflow 內用 `npx --yes playwright@1.65.1 install --with-deps chromium` 裝一份獨立 Chromium，再用 `--browser` 把執行檔交給 `tools/health-check-browser.js`；Playwright 的 Chromium 跑不起來時會退回 runner 內建的 Chrome／Chromium（依序試，任一個過就算過）。**Playwright 只在 workflow 裡臨時使用**，不寫進專案、不新增 `package.json`，零相依原則不變。
+- **不做 SKIP 假通過**：工具找不到瀏覽器時是「SKIP 並退出 `0`」（本機友善），在 CI 那等於靜默通過，所以 workflow 先自己確認候選清單非空、且只把「真的存在的執行檔」交進去；清單空的直接紅。
+- **本機不用裝 Playwright**：照舊用本機 Chrome／Edge。
+
 ### 新增／修改一個視覺主題時要同步五個地方
 
 C5 會擋住漏掉的任何一項：
