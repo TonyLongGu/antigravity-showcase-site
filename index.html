@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
   <title>Antigravity IDE Plugins - 開源擴充套件展示與使用指南</title>
-  <meta name="description" content="Google Antigravity IDE 專屬原生擴充套件生態系，同步支援 Cursor 與 VS Code 安裝：AI 上下文檢視器、MCP 管理儀表板、檔案總管常用暫存視窗、AI 配額監控、腳本右鍵執行工具與控制中心。">
-  <meta name="keywords" content="Antigravity, Google Antigravity, Antigravity IDE, Cursor, VS Code, VS Code Extension, MCP Manager, AI Context, Gemini Quota">
+  <meta name="description" content="Google Antigravity IDE 專屬原生擴充套件生態系，同步支援 Grok Build（原 Cursor） 與 VS Code 安裝：AI 上下文檢視器、MCP 管理儀表板、檔案總管常用暫存視窗、AI 配額監控、腳本右鍵執行工具與控制中心。">
+  <meta name="keywords" content="Antigravity, Google Antigravity, Antigravity IDE, Grok Build, Cursor, VS Code, VS Code Extension, MCP Manager, AI Context, Gemini Quota">
   <meta name="author" content="TonyLongGu">
   <script>
     /* 在 CSS 套用前先還原主題，避免載入時閃一下預設風格。
@@ -30,7 +30,7 @@
   <!-- OpenGraph / Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Antigravity IDE Plugins - 開源擴充套件展示與使用指南">
-  <meta property="og:description" content="源於 Google Antigravity IDE，極致擴展你的 AI 協同開發體驗，亦可掛載至 Cursor 與 VS Code，6 大原生擴充套件無縫整合。">
+  <meta property="og:description" content="源於 Google Antigravity IDE，極致擴展你的 AI 協同開發體驗，亦可掛載至 Grok Build（原 Cursor） 與 VS Code，6 大原生擴充套件無縫整合。">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,7 +97,7 @@
         <div class="hero-ide-pills" role="group" aria-label="視覺風格">
           <button type="button" class="ide-badge ide-antigravity" data-theme-value="antigravity" aria-pressed="false"><span class="ide-badge-label">Antigravity</span></button>
           <button type="button" class="ide-badge ide-vscode" data-theme-value="vscode" aria-pressed="true"><span class="ide-badge-label">VS Code</span></button>
-          <button type="button" class="ide-badge ide-cursor" data-theme-value="cursor" aria-pressed="false"><span class="ide-badge-label">Cursor</span></button>
+          <button type="button" class="ide-badge ide-cursor" data-theme-value="cursor" aria-pressed="false"><span class="ide-badge-label">Grok Build</span></button>
         </div>
         <div class="hero-badge-update">
           <svg class="hero-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,7 +105,7 @@
             <path d="M21 3v5h-5"/>
           </svg>
           <span data-i18n="hero_last_updated_label">網站更新時間：</span>
-          <span id="hero-last-updated-date" class="hero-update-time">2026-11-02 19:03</span>
+          <span id="hero-last-updated-date" class="hero-update-time">2026-12-03 12:19</span>
         </div>
       </div>
 
@@ -115,7 +115,7 @@
       </h1>
 
       <p class="hero-subtitle" data-i18n="hero_subtitle">
-        源於 Google Antigravity IDE，無縫整合側邊欄面板、狀態列即時監控、工作區同名修正與腳本一鍵直達；亦支援 Cursor 與 VS Code，免編譯 Junction 掛載即刻生效。
+        源於 Google Antigravity IDE，無縫整合側邊欄面板、狀態列即時監控、工作區同名修正與腳本一鍵直達；亦支援 Grok Build（原 Cursor） 與 VS Code，免編譯 Junction 掛載即刻生效。
       </p>
 
       <div class="hero-cta-group">
@@ -194,7 +194,7 @@
       <div class="section-header">
         <span class="section-tag" data-i18n="section_video_tag">影片教學</span>
         <h2 class="section-title" data-i18n="section_video_title">精選影音示範與實戰教學</h2>
-        <p class="section-desc" data-i18n="section_video_desc">示範畫面以 Antigravity IDE 為主；Cursor 與 VS Code 的側邊欄與指令操作邏輯完全通用。</p>
+        <p class="section-desc" data-i18n="section_video_desc">示範畫面以 Antigravity IDE 為主；Grok Build 與 VS Code 的側邊欄與指令操作邏輯完全通用。</p>
       </div>
 
       <div class="video-showcase-wrapper">
@@ -276,7 +276,7 @@
         <div class="video-meta-bar">
           <div class="video-title-info">
             <h3 id="tutorial-video-title">設計理念 (Design Philosophy)</h3>
-            <p id="tutorial-video-desc">示範環境為 Antigravity；Cursor / VS Code 的側邊欄與指令位置相同。解析極簡、原生融合與 AI 協同開發。</p>
+            <p id="tutorial-video-desc">示範環境為 Antigravity；Grok Build / VS Code 的側邊欄與指令位置相同。解析極簡、原生融合與 AI 協同開發。</p>
           </div>
         </div>
 
@@ -376,8 +376,8 @@
                     <span class="ai-prompt-preview-text" data-i18n-html="install_ai_preview_prompt">
                       “請幫我從 GitHub (https://github.com/TonyLongGu/antigravity-plugins.git) 安裝 Antigravity Plugins。<br><br>
                       請依序執行以下引導流程：<br>
-                      1. 先確認我目前使用的 IDE（Antigravity / Cursor / VS Code）。<br>
-                      2. 詢問我要安裝哪些套件（全部，或自選）。不相容目前 IDE 的套件請略過並說明原因（目前僅 Quota Status 不支援 VS Code。MCP Manager 在 Cursor / VS Code 只顯示底部狀態列，不開左側儀表板；Cline 統計只在該 IDE 已啟用 Cline 時出現）。<br>
+                      1. 先確認我目前使用的 IDE（Antigravity / Grok Build / VS Code）。<br>
+                      2. 詢問我要安裝哪些套件（全部，或自選）。不相容目前 IDE 的套件請略過並說明原因（目前僅 Quota Status 不支援 VS Code。MCP Manager 在 Grok Build / VS Code 只顯示底部狀態列，不開左側儀表板；Cline 統計只在該 IDE 已啟用 Cline 時出現）。<br>
                       3. 詢問本機放置目錄（預設建議 D:\antigravity-plugins），然後 Git Clone 並掛載到該 IDE 的 extensions 目錄。<br>
                       4. 完成後提醒重載視窗 (Developer: Reload Window)；若是 VS Code，建議完整關閉再開。”
                     </span>
@@ -399,7 +399,7 @@
                 <span class="step-badge">02</span>
                 <span data-i18n="install_ai_step2_title">貼到目前 IDE 的 AI Chat</span>
               </h3>
-              <p class="step-desc" data-i18n="install_ai_step2_desc" style="margin-bottom: 0;">在 Cursor、Antigravity 或 VS Code（Copilot Chat 等）打開 AI 對話框，貼上提示詞並發送。</p>
+              <p class="step-desc" data-i18n="install_ai_step2_desc" style="margin-bottom: 0;">在 Grok Build、Antigravity 或 VS Code（Copilot Chat 等）打開 AI 對話框，貼上提示詞並發送。</p>
             </div>
 
             <!-- Step 3: AI Dialog & Automated Execution -->
@@ -465,7 +465,7 @@
                     <span style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="install_submode_full_badge">雙擊執行腳本</span>
                   </div>
                   <p class="step-desc" data-i18n="install_submode_full_desc" style="margin-bottom: 10px;">
-                    雙擊專案根目錄下的「install-all.bat」，腳本會詢問安裝目標（Antigravity / VS Code / Cursor / 全部），並為支援的套件建立免編譯掛載；不相容套件會自動略過：
+                    雙擊專案根目錄下的「install-all.bat」，腳本會詢問安裝目標（Antigravity / VS Code / Grok Build / 全部），並為支援的套件建立免編譯掛載；不相容套件會自動略過：
                   </p>
                   <div class="install-action-bubble">
                     <code>.\install-all.bat</code>
@@ -498,7 +498,7 @@
                 <span data-i18n="install_common_step3_title">重新載入目前使用的 IDE 視窗</span>
               </h3>
               <p class="step-desc" data-i18n="install_common_step3_desc" style="margin-bottom: 0;">
-                Antigravity 與 Cursor：Ctrl + Shift + P → Developer: Reload Window。VS Code：建議完整關閉後再重開，較不易被 extensions.json 快取覆寫。
+                Antigravity 與 Grok Build：Ctrl + Shift + P → Developer: Reload Window。VS Code：建議完整關閉後再重開，較不易被 extensions.json 快取覆寫。
               </p>
             </div>
           </div>
@@ -520,7 +520,7 @@
             </div>
             <div class="info-card-body">
               <h4 class="info-card-title" data-i18n="install_feature_junction_title">Windows Junction 免編譯技術</h4>
-              <p class="info-card-desc" data-i18n="install_feature_junction_desc">以目錄連接點掛到 Antigravity、Cursor 或 VS Code 各自的 extensions 目錄，零磁碟重複，修改即熱生效。環境嚴格隔離。</p>
+              <p class="info-card-desc" data-i18n="install_feature_junction_desc">以目錄連接點掛到 Antigravity、Grok Build 或 VS Code 各自的 extensions 目錄，零磁碟重複，修改即熱生效。環境嚴格隔離。</p>
             </div>
           </div>
 
@@ -639,7 +639,7 @@
             <span class="nav-title" style="font-size: 1.15rem;" data-i18n="footer_brand">Antigravity Plugins</span>
           </div>
           <p class="footer-desc" data-i18n="footer_desc">
-            Google Antigravity IDE 專屬原生擴充套件生態系，亦可掛載至 Cursor 與 VS Code，賦予 AI 輔助編程前所未有的掌控力與流暢度。
+            Google Antigravity IDE 專屬原生擴充套件生態系，亦可掛載至 Grok Build（原 Cursor） 與 VS Code，賦予 AI 輔助編程前所未有的掌控力與流暢度。
           </p>
         </div>
 
@@ -672,13 +672,13 @@
           © <span id="current-year">2026</span> <span class="site-author">TonyLongGu</span>. <span data-i18n="footer_rights">版權所有。以 MIT 授權條款開源發布。</span>
         </div>
         <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan);">
-          <span data-i18n="footer_tagline">源於 Google Antigravity IDE · 同步支援 Cursor 與 VS Code</span>
+          <span data-i18n="footer_tagline">源於 Google Antigravity IDE · 同步支援 Grok Build（原 Cursor） 與 VS Code</span>
         </div>
       </div>
 
       <div class="footer-disclaimer">
         <p data-i18n="footer_disclaimer">
-          免責聲明：本專案為獨立開源社群專案，旨在擴展 Antigravity IDE 開發體驗，亦相容 Cursor 與 VS Code。與 Google、Cursor 或 Microsoft / VS Code 官方無關。所有產品名稱與商標均屬其各自所有者所有。
+          免責聲明：本專案為獨立開源社群專案，旨在擴展 Antigravity IDE 開發體驗，亦相容 Grok Build（原 Cursor） 與 VS Code。與 Google、SpaceX／Grok（原 Cursor）或 Microsoft / VS Code 官方無關。所有產品名稱與商標均屬其各自所有者所有。
         </p>
       </div>
     </div>
@@ -695,15 +695,15 @@
 
   <!-- Scripts -->
   <!-- 載入順序有相依性：storage.js 必須早於 i18n.js / app.js；subtitles-data.js 必須早於 app.js -->
-  <script src="assets/js/config.js?v=2.6"></script>
+  <script src="assets/js/config.js?v=2.7"></script>
   <script src="assets/js/storage.js?v=1.0"></script>
-  <script src="assets/js/i18n.js?v=3.3"></script>
-  <script src="assets/js/plugins-data.js?v=2.6"></script>
+  <script src="assets/js/i18n.js?v=3.4"></script>
+  <script src="assets/js/plugins-data.js?v=2.7"></script>
   <script src="assets/js/subtitles-data.js?v=1.0"></script>
-    <script src="assets/js/developer-notes.js?v=1.6"></script>
+    <script src="assets/js/developer-notes.js?v=1.7"></script>
   <script src="assets/js/nebula-canvas.js?v=4.21"></script>
   <script src="assets/js/theme.js?v=1.7"></script>
   <script src="assets/js/filter.js?v=2.5"></script>
-  <script src="assets/js/app.js?v=3.0"></script>
+  <script src="assets/js/app.js?v=3.1"></script>
 </body>
 </html>

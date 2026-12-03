@@ -1,6 +1,6 @@
 # Antigravity IDE Plugins 展示網站 (GitHub Pages)
 
-本目錄為 Google Antigravity IDE 專屬原生擴充套件生態系展示網站（亦完整支援 Cursor 與 VS Code 安裝），可直接透過 **GitHub Pages** 託管上線。
+本目錄為 Google Antigravity IDE 專屬原生擴充套件生態系展示網站（亦完整支援 Grok Build（原 Cursor） 與 VS Code 安裝），可直接透過 **GitHub Pages** 託管上線。
 
 ---
 
