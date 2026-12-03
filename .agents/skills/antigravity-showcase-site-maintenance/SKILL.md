@@ -28,13 +28,14 @@ description: 維護 antigravity-showcase-site（純靜態展示站、GitHub Page
 
 | 項目 | 內容 |
 | :--- | :--- |
-| 定位 | Google Antigravity IDE 擴充套件生態的**純靜態展示站**（同時說明 Cursor／VS Code 安裝） |
+| 定位 | Google Antigravity IDE 擴充套件生態的**純靜態展示站**（同時說明 Grok Build（原 Cursor）／VS Code 安裝） |
 | 技術棧 | `index.html` ＋ `assets/css/*`（6 檔）＋ `assets/js/*`（原生 JS、IIFE）；**無建置、無 npm、無框架** |
 | 部署 | GitHub Pages：`main` 分支、根目錄，由 `.github/workflows/deploy.yml` 部署 |
 | 開發 | 本機 `preview-site.bat`；改完存檔、重新整理即生效 |
 
 - ⛔ **只有 push 到 `main` 才會更新線上站**。在特性分支改＝線上不會變 ——「本機好了、線上還是舊的」第一個要懷疑的就是這件事。
 - 本站**公開部署到網路**：一律相對路徑，⛔ 不寫死磁碟路徑或本機憑證。
+- **品牌名 vs 內部識別碼（2026-12-03 起）**：對外文案一律寫 **Grok Build（原 Cursor）**（Cursor 於 2026-11-30 更名）；內部風格鍵 `cursor`、`theme-cursor.css`、`COUNTS.cursor` 與磁碟路徑 `~/.cursor`／`.cursor/extensions` **維持原名不動**——Grok Build 沿用 Cursor 的目錄，改鍵要同步 C5 與 B 層契約卻對訪客無感。
 
 ---
 
@@ -86,6 +87,7 @@ node tools/health-check-browser.js --only B7,B8   # 判斷 B7–B11 抖動時用
 
 | 日期 | 變更 | 來源 |
 | :--- | :--- | :--- |
+| 2026-12-03 | **品牌文案改 Grok Build（原 Cursor）**：Cursor 於 2026-11-30 更名 Grok Build；只改顯示文字，風格鍵／CSS 檔名／`~/.cursor` 路徑不動（見 §2 品牌名 vs 內部識別碼） | 使用者指示（2026-12-03） |
 | 2026-11-16 | **B7–B11 改成控制變因量測**：同一顆粒子、固定幾何（30／200px）＋左右掃掠差；同一份程式碼 10 連跑判定一致，恢復為判定項；§7 抖動說明與 §8 反模式 2 同步改寫 | 工單 P-20261116-03；驗收標準 v1.2 |
 | 2026-10-28 | **架構切回「技能索引 ＋ 本技能」**：`AGENTS.md`（1,940 字元／42 行）瘦身為條例式索引，`docs/project-notes.md` 整併回本檔後**刪除**（回收筒） | 使用者指示：三 repo 統一規格（極精簡 AGENTS ＋ 專案技能） |
 | 2026-10-27 | 知識回歸 `AGENTS.md`＋`docs/project-notes.md`，技能退役（本檔前身 `.agents/skills/antigravity-showcase-site-maintenance/`） | 使用者指示（當時偏好單一 `AGENTS.md`） |

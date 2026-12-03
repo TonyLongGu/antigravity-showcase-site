@@ -9,8 +9,8 @@ const SITE_CONFIG = {
   repoName: 'antigravity-plugins',
   githubUrl: 'https://github.com/TonyLongGu/antigravity-plugins',
   defaultLang: 'zh-TW',
-  version: '1.9.1',
-  lastUpdated: '2026-11-02 19:03',
+  version: '1.10.0',
+  lastUpdated: '2026-12-03 12:19',
   license: 'MIT',
-  supportIdeVersion: 'Google Antigravity IDE · Cursor · VS Code (VS Code 1.80+)'
+  supportIdeVersion: 'Google Antigravity IDE · Grok Build（原 Cursor） · VS Code (VS Code 1.80+)'
 };

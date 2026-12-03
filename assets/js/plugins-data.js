@@ -6,7 +6,7 @@ const MAIN_REPO_URL = typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.githubUrl
 
 const IDE_META = {
   antigravity: { id: 'antigravity', short: 'Antigravity' },
-  cursor: { id: 'cursor', short: 'Cursor' },
+  cursor: { id: 'cursor', short: 'Grok Build' },
   vscode: { id: 'vscode', short: 'VS Code' }
 };
 
@@ -40,19 +40,19 @@ const PLUGINS_DATA = [
     tags: ['Sidebar Panel', 'Workspace Fixer', 'Brain Cleaner', 'Global Config'],
     ides: IDE_ALL,
     ideNote: {
-      'zh-TW': '路徑隨 IDE 切換：Cursor 走 ~/.cursor，Antigravity 走 ~/.gemini。純 VS Code 會隱藏 Antigravity 專屬卡片。',
-      'en': 'Paths follow the host: ~/.cursor on Cursor, ~/.gemini on Antigravity. Pure VS Code hides Antigravity-only cards.'
+      'zh-TW': '路徑隨 IDE 切換：Grok Build 走 ~/.cursor，Antigravity 走 ~/.gemini。純 VS Code 會隱藏 Antigravity 專屬卡片。',
+      'en': 'Paths follow the host: ~/.cursor on Grok Build, ~/.gemini on Antigravity. Pure VS Code hides Antigravity-only cards.'
     },
     features: {
       'zh-TW': [
         '多專案工作區與同名修正：標記 .code-workspace 同名衝突，一鍵補上父層路徑前綴',
         '專案腳本聯動排序執行器：右鍵加入腳本，隨工作區專案排序，支援一般與管理員執行',
-        '全域捷徑與記憶庫清理：Cursor 走 ~/.cursor 與 agent-transcripts；Antigravity 走 ~/.gemini 與 Brain'
+        '全域捷徑與記憶庫清理：Grok Build 走 ~/.cursor 與 agent-transcripts；Antigravity 走 ~/.gemini 與 Brain'
       ],
       'en': [
         'Workspace name fixer: detect .code-workspace collisions and prefix parent folders in one click',
         'Project script runner: right-click add scripts, keep workspace order, run normal or elevated',
-        'IDE-aware shortcuts and cleanup: ~/.cursor + agent-transcripts on Cursor; ~/.gemini + Brain on Antigravity'
+        'IDE-aware shortcuts and cleanup: ~/.cursor + agent-transcripts on Grok Build; ~/.gemini + Brain on Antigravity'
       ]
     },
     commands: [
@@ -86,8 +86,8 @@ const PLUGINS_DATA = [
     tags: ['Webview', 'MCP Control', 'Probe Ping', 'Status Bar'],
     ides: IDE_ALL,
     ideNote: {
-      'zh-TW': 'Antigravity 原生支援開關切換；Cursor 與 VS Code 為檢視模式（開關請用該 IDE 原生 UI）。',
-      'en': 'Antigravity natively toggles MCP servers; Cursor & VS Code run in view mode (toggle via IDE native UI).'
+      'zh-TW': 'Antigravity 原生支援開關切換；Grok Build 與 VS Code 為檢視模式（開關請用該 IDE 原生 UI）。',
+      'en': 'Antigravity natively toggles MCP servers; Grok Build & VS Code run in view mode (toggle via IDE native UI).'
     },
     features: {
       'zh-TW': [
@@ -128,17 +128,17 @@ const PLUGINS_DATA = [
     tags: ['Webview', 'Rules & Skills', 'Brain Snapshot', 'Sidebar'],
     ides: IDE_ALL,
     ideNote: {
-      'zh-TW': 'Antigravity 支援歷史對話快照復盤；Cursor 與 VS Code 檢視當前工作區生效配置。',
-      'en': 'Antigravity supports transcript replay; Cursor and VS Code inspect active workspace configurations.'
+      'zh-TW': 'Antigravity 支援歷史對話快照復盤；Grok Build 與 VS Code 檢視當前工作區生效配置。',
+      'en': 'Antigravity supports transcript replay; Grok Build and VS Code inspect active workspace configurations.'
     },
     features: {
       'zh-TW': [
-        '雙模式記憶掃描：Antigravity 可對比當前配置與 transcript.jsonl 歷史快照；Cursor / VS Code 鎖定當前環境掃描',
+        '雙模式記憶掃描：Antigravity 可對比當前配置與 transcript.jsonl 歷史快照；Grok Build / VS Code 鎖定當前環境掃描',
         '歷史任務切換復盤：在 Antigravity 下拉切換歷史對話，對比各階段 Rules 與 Skills 生效差異',
         '一鍵直達與摘要複製：點擊開啟對應 .md 技能檔案，並可將生效上下文複製為 Markdown'
       ],
       'en': [
-        'Dual-mode scan: Antigravity compares live config vs transcript.jsonl snapshots; Cursor / VS Code stay on the live workspace scan',
+        'Dual-mode scan: Antigravity compares live config vs transcript.jsonl snapshots; Grok Build / VS Code stay on the live workspace scan',
         'Historic task replay on Antigravity: switch past conversations and compare Rules / Skills at each stage',
         '1-click jump and export: open referenced .md files and copy the active context as Markdown'
       ]
@@ -170,8 +170,8 @@ const PLUGINS_DATA = [
     tags: ['Context Menu', 'Media Viewer', 'PowerShell Bypass', 'UAC Admin'],
     ides: IDE_ALL,
     ideNote: {
-      'zh-TW': '支援 Antigravity、Cursor、VS Code 檔案總管右鍵與編輯器右上角快捷執行。',
-      'en': 'Supports Antigravity, Cursor, and VS Code explorer context menu & editor top-right action.'
+      'zh-TW': '支援 Antigravity、Grok Build、VS Code 檔案總管右鍵與編輯器右上角快捷執行。',
+      'en': 'Supports Antigravity, Grok Build, and VS Code explorer context menu & editor top-right action.'
     },
     features: {
       'zh-TW': [
@@ -231,14 +231,14 @@ const PLUGINS_DATA = [
       'en': 'Quick Access & Scratchpad'
     },
     shortDesc: {
-      'zh-TW': '檔案總管快速存取與暫存：雙分組釘選、拖入 AI Chat / 編輯器引用、多選批次與原地展開。支援 Antigravity、Cursor、VS Code。',
-      'en': 'Explorer scratchpad: dual-group pinning, drag into AI Chat or the editor, multi-select, and in-place expansion. Works on Antigravity, Cursor, and VS Code.'
+      'zh-TW': '檔案總管快速存取與暫存：雙分組釘選、拖入 AI Chat / 編輯器引用、多選批次與原地展開。支援 Antigravity、Grok Build、VS Code。',
+      'en': 'Explorer scratchpad: dual-group pinning, drag into AI Chat or the editor, multi-select, and in-place expansion. Works on Antigravity, Grok Build, and VS Code.'
     },
     tags: ['Explorer View', 'Drag & Drop', 'Chat Mention', 'Multi-Select'],
     ides: IDE_ALL,
     ideNote: {
-      'zh-TW': '拖曳使用標準 text/uri-list，可直接投入 Antigravity、Cursor、VS Code 的 AI Chat 或編輯器。',
-      'en': 'Drag uses standard text/uri-list into Antigravity, Cursor, or VS Code AI Chat / editor.'
+      'zh-TW': '拖曳使用標準 text/uri-list，可直接投入 Antigravity、Grok Build、VS Code 的 AI Chat 或編輯器。',
+      'en': 'Drag uses standard text/uri-list into Antigravity, Grok Build, or VS Code AI Chat / editor.'
     },
     features: {
       'zh-TW': [
@@ -277,14 +277,14 @@ const PLUGINS_DATA = [
       'en': 'AI Model Quota Status Monitor'
     },
     shortDesc: {
-      'zh-TW': '狀態列極簡純文字 AI 配額監控：Gemini / Claude 每週與 5 小時餘額、勻速消耗偏差與倒數。支援 Antigravity 與 Cursor。',
-      'en': 'Ultra-compact plain-text status bar monitor: tracks weekly and 5-hour AI quotas with linear consumption deviation. Supports Antigravity and Cursor.'
+      'zh-TW': '狀態列極簡純文字 AI 配額監控：Gemini / Claude 每週與 5 小時餘額、勻速消耗偏差與倒數。支援 Antigravity 與 Grok Build。',
+      'en': 'Ultra-compact plain-text status bar monitor: tracks weekly and 5-hour AI quotas with linear consumption deviation. Supports Antigravity and Grok Build.'
     },
     tags: ['Status Bar', 'Quota Algorithm', 'Countdown', 'QuickPick'],
     ides: ['antigravity', 'cursor'],
     ideNote: {
-      'zh-TW': '支援 Antigravity（本機 Language Server）與 Cursor（雲端 usage API）；VS Code 因無額度 API 不支援。',
-      'en': 'Supports Antigravity (local Language Server) and Cursor (cloud usage API); VS Code is not supported (no quota API).'
+      'zh-TW': '支援 Antigravity（本機 Language Server）與 Grok Build（雲端 usage API）；VS Code 因無額度 API 不支援。',
+      'en': 'Supports Antigravity (local Language Server) and Grok Build (cloud usage API); VS Code is not supported (no quota API).'
     },
     features: {
       'zh-TW': [
@@ -346,8 +346,8 @@ const TUTORIAL_VIDEOS = [
       'en': 'Design Philosophy'
     },
     shortDesc: {
-      'zh-TW': '示範環境為 Antigravity；Cursor / VS Code 的側邊欄與指令位置相同。解析極簡、原生融合與 AI 協同開發。',
-      'en': 'Demo recorded in Antigravity; Cursor / VS Code use the same sidebar and command locations. Minimal footprint and AI-native workflows.'
+      'zh-TW': '示範環境為 Antigravity；Grok Build / VS Code 的側邊欄與指令位置相同。解析極簡、原生融合與 AI 協同開發。',
+      'en': 'Demo recorded in Antigravity; Grok Build / VS Code use the same sidebar and command locations. Minimal footprint and AI-native workflows.'
     },
     icon: 'assets/icons/philosophy.svg?v=2',
     videoSrc: 'assets/videos/design-philosophy.mp4'
